@@ -30,7 +30,7 @@ public abstract class Animal : Organism
     public int Energy { get; set; }
 
     public int MaxAge { get; set; } = 1000;
-
+    private const double ChanceDeath = 0.02d;
     public override void Tick()
     {
         base.Tick();
@@ -68,7 +68,7 @@ public abstract class Animal : Organism
             }
         }
 
-        if (Energy <= 0 || (Age > MaxAge && Rand.Chance(0.02)))
+        if (Energy <= 0 || (Age > MaxAge && Rand.Chance(ChanceDeath)))
         {
             World.Remove(this);
         }
