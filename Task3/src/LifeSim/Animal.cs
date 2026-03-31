@@ -44,7 +44,7 @@ public abstract class Animal : Organism
         if (prey != null)
         {
             StepToward(prey.Pos);
-            if (AreNeighborsOrSame(Pos, prey.Pos) && prey.IsAlive)
+            if (Pos.IsNeighborOrSame(prey.Pos) && prey.IsAlive)
             {
                 World.Remove(prey);
                 Energy += BiteGain;
@@ -77,9 +77,6 @@ public abstract class Animal : Organism
     protected abstract Organism? FindPrey();
 
     protected abstract Animal MakeChild(Point2 p);
-
-    protected static bool AreNeighborsOrSame(Point2 a, Point2 b) =>
-        Math.Abs(a.X - b.X) <= 1 && Math.Abs(a.Y - b.Y) <= 1;
 
     protected void StepToward(Point2 target)
     {
