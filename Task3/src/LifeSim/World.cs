@@ -199,4 +199,10 @@ public class World
         var diff = Math.Abs(a - b);
         return Math.Min(diff, size - diff);
     }
+
+
+    public int GetPopulationCount<T>() 
+    {
+        return All.OfType<T>().Count();
+    }
 }
