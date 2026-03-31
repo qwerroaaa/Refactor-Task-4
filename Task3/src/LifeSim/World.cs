@@ -20,6 +20,7 @@ public class World
     public int Height { get; }
 
     public int Tick { get; private set; }
+    private int _maxAttempts = 500;
 
     public IEnumerable<Organism> All => _organisms.Where(o => o.IsAlive);
 
@@ -130,7 +131,7 @@ public class World
 
     public Point2? RandomEmptyCell()
     {
-        for (var i = 0; i < 500; i++)
+        for (var i = 0; i < _maxAttempts; i++)
         {
             var p = new Point2(Rand.Next(0, Width), Rand.Next(0, Height));
             if (IsEmpty(p))
