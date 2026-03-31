@@ -20,6 +20,7 @@ public class World
     public int Height { get; }
 
     public int Tick { get; private set; }
+    private int _maxAttempts = 500;
 
     public IEnumerable<Organism> All => _organisms.Where(o => o.IsAlive);
 
@@ -123,21 +124,14 @@ public class World
                 break;
             }
 
-            Organism organism = typeof(T).Name switch
-            {
-                nameof(Plant) => new Plant(this, p.Value),
-                nameof(Herbivore) => new Herbivore(this, p.Value),
-                nameof(Predator) => new Predator(this, p.Value),
-                _ => throw new NotSupportedException($"Unknown organism type: {typeof(T).Name}"),
-            };
-
+            Organism organism = (T)Activator.CreateInstance(typeof(T), this, p.Value, null)!;
             Add(organism);
         }
     }
 
     public Point2? RandomEmptyCell()
     {
-        for (var i = 0; i < 500; i++)
+        for (var i = 0; i < _maxAttempts; i++)
         {
             var p = new Point2(Rand.Next(0, Width), Rand.Next(0, Height));
             if (IsEmpty(p))
@@ -198,5 +192,11 @@ public class World
     {
         var diff = Math.Abs(a - b);
         return Math.Min(diff, size - diff);
+    }
+
+
+    public int GetPopulationCount<T>() 
+    {
+        return All.OfType<T>().Count();
     }
 }

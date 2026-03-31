@@ -13,7 +13,8 @@ public static class Program
 
         const int width = 50;
         const int height = 22;
-        var initialPlants = (int)(width * height * 0.22);
+        const double initialPlantsKoef = 0.22d;
+        var initialPlants = (int)(width * height * initialPlantsKoef);
         const int initialHerbivores = 28;
         const int initialPredators = 10;
 
@@ -57,9 +58,9 @@ public static class Program
     {
         Console.SetCursorPosition(0, 0);
 
-        var plants = world.All.OfType<Plant>().Count();
-        var herbs = world.All.OfType<Herbivore>().Count();
-        var preds = world.All.OfType<Predator>().Count();
+        var plants = world.GetPopulationCount<Plant>();
+        var herbs = world.GetPopulationCount<Herbivore>();
+        var preds = world.GetPopulationCount<Predator>();
 
         Console.ResetColor();
         Console.WriteLine($"Tick: {world.Tick,-8}  Plants: {plants,-5}  Herbivores: {herbs,-5}  Predators: {preds,-5}   [Space/P] pause, [Q/Esc] quit");
@@ -71,7 +72,7 @@ public static class Program
             {
                 if (snapshot.TryGetValue(new Point2(x, y), out var organism))
                 {
-                    organism.ApplyColor();
+                    if (organism.Color.HasValue) Console.ForegroundColor = organism.Color.Value;
                     Console.Write(organism.Glyph);
                     Console.ResetColor();
                 }
