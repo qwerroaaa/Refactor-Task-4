@@ -123,14 +123,7 @@ public class World
                 break;
             }
 
-            Organism organism = typeof(T).Name switch
-            {
-                nameof(Plant) => new Plant(this, p.Value),
-                nameof(Herbivore) => new Herbivore(this, p.Value),
-                nameof(Predator) => new Predator(this, p.Value),
-                _ => throw new NotSupportedException($"Unknown organism type: {typeof(T).Name}"),
-            };
-
+            Organism organism = (T)Activator.CreateInstance(typeof(T), this, p.Value, null)!;
             Add(organism);
         }
     }
